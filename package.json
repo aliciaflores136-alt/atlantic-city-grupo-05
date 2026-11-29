@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env servidor/iniciar.js",
     "preparar": "node --env-file-if-exists=.env servidor/preparar.js",
-    "test": "node --test pruebas/reglas.test.js",
+    "test": "node --test pruebas/reglas.test.js pruebas/cuentas.test.js",
     "verificar:mysql": "node --env-file-if-exists=.env pruebas/mysql.js"
   },
   "dependencies": {

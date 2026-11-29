@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MI CUENTA | Atlantic City</title>
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css"><link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <header>
+    <div class="marca"><img src="../recursos/logo.png" alt="Atlantic City Casino"></div>
+    <nav aria-label="Navegación principal">
+      <a href="panel.html">Panel principal</a><a href="clientes.html">Clientes</a>
+      <a href="visitas.html">Visitas y juegos</a><a href="atencion.html">Atención al cliente</a>
+      <a href="../index.html" id="salir">Salir</a>
+    </nav>
+  </header>
+  <main>
+    <h1>MI CUENTA</h1>
+    <p class="subtitulo" id="identidad"></p>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <form id="mi-clave" class="tarjeta rejilla" hidden>
+      <h2 class="ancho">Cambiar mi contraseña</h2>
+      <p class="ayuda ancho">Usa entre 12 y 128 caracteres. Al guardar, deberás iniciar sesión otra vez.</p>
+      <div class="campo ancho"><label for="actual">Contraseña actual *</label><input id="actual" name="actual" type="password" autocomplete="current-password" maxlength="255" required><span class="error" id="error-actual"></span></div>
+      <div class="campo"><label for="nueva">Nueva contraseña *</label><input id="nueva" name="nueva" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><span class="error" id="error-nueva"></span></div>
+      <div class="campo"><label for="confirmacion">Confirmar nueva contraseña *</label><input id="confirmacion" name="confirmacion" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><span class="error" id="error-confirmacion"></span></div>
+      <div class="acciones"><a class="boton secundario" href="panel.html">Volver</a><button disabled>Guardar cambios</button></div>
+    </form>
+    <section id="administracion" class="tarjeta mt-4" hidden>
+      <h2>Administración de usuarios</h2>
+      <p>Consulta las cuentas y selecciona un usuario para gestionar su acceso.</p>
+      <div class="tabla"><table><thead><tr><th>Usuario</th><th>Rol</th><th>Cuenta</th><th>Empleado</th><th>Acción</th></tr></thead><tbody id="usuarios"></tbody></table></div>
+      <form id="gestionar" class="rejilla mt-4" hidden>
+        <h3 class="ancho" id="seleccion"></h3>
+        <div class="campo ancho"><label for="operacion">Operación *</label><select id="operacion" required><option value="clave">Restablecer contraseña</option><option value="estado">Cambiar estado</option></select><span class="error" id="error-operacion"></span></div>
+        <div class="campo" id="campo-nueva"><label for="admin-nueva">Nueva contraseña *</label><input id="admin-nueva" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><span class="error" id="error-admin-nueva"></span></div>
+        <div class="campo" id="campo-confirmar"><label for="admin-confirmar">Confirmar nueva contraseña *</label><input id="admin-confirmar" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><span class="error" id="error-admin-confirmar"></span></div>
+        <div class="campo ancho" id="campo-estado" hidden><label for="estado">Estado de la cuenta *</label><select id="estado" disabled><option value="A">Activa</option><option value="I">Inactiva</option></select><span class="error" id="error-estado"></span></div>
+        <div class="campo ancho"><label for="admin-actual">Tu contraseña de administrador *</label><input id="admin-actual" type="password" autocomplete="current-password" maxlength="255" required><span class="error" id="error-admin-actual"></span></div>
+        <div class="acciones"><button type="button" class="secundario" id="cancelar">Cancelar</button><button>Guardar cambios</button></div>
+      </form>
+    </section>
+  </main>
+  <script src="../js/comun.js"></script><script src="../js/cuenta.js"></script>
+</body>
+</html>

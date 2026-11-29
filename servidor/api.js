@@ -1,5 +1,5 @@
 const {randomBytes}=require('node:crypto');
-const {fallo,texto,opcion,momento,ahora,id,cliente,coincide}=require('./reglas');
+const {fallo,texto,opcion,momento,ahora,id,cliente,hash,coincide}=require('./reglas');
 const {registro,filas,uno,insertar}=require('./consultas');
 const visitas=require('./visitas');
 const campana='PA04A';
@@ -15,8 +15,9 @@ function instalar(app,db) {
           if(!publica){
             const s=sesiones.get(cookie(req));
             if(!s||s.fin<Date.now())fallo('Inicia sesión para continuar.',401);
-            usuario=await uno(c,"SELECT u.IdUsuario,u.IdEmpleado,u.NombreUsuario,u.Rol FROM USUARIOS u JOIN EMPLEADOS e ON e.IdEmpleado=u.IdEmpleado WHERE u.IdUsuario=? AND u.Estado='A' AND e.Estado='A'",[s.id]);
-            if(!usuario)fallo('La cuenta ya no está activa.',401);
+            const cuenta=await uno(c,"SELECT u.IdUsuario,u.IdEmpleado,u.NombreUsuario,u.Rol,u.ClaveHash FROM USUARIOS u JOIN EMPLEADOS e ON e.IdEmpleado=u.IdEmpleado WHERE u.IdUsuario=? AND u.Estado='A' AND e.Estado='A'",[s.id]);
+            if(!cuenta||cuenta.ClaveHash!==s.hash){sesiones.delete(cookie(req));fallo('La sesión ya no es válida. Ingresa nuevamente.',401);}
+            const {ClaveHash,...datosUsuario}=cuenta;usuario=datosUsuario;
           }
           return fn(c,req,usuario,res);
         });
@@ -32,12 +33,61 @@ function instalar(app,db) {
     if(!f||f.Estado!=='A'||f.EstadoEmpleado!=='A'||!await coincide(r.body.clave,f.ClaveHash))fallo('Credenciales incorrectas o cuenta inactiva.',401);
     const token=randomBytes(32).toString('hex');
     for(const [k,v] of sesiones)if(v.fin<Date.now())sesiones.delete(k);
-    sesiones.set(token,{id:f.IdUsuario,fin:Date.now()+8*3600000});
+    sesiones.set(token,{id:f.IdUsuario,hash:f.ClaveHash,fin:Date.now()+8*3600000});
     res.cookie('ac_sid',token,{httpOnly:true,sameSite:'strict',path:'/',maxAge:8*3600000});
     return {mensaje:'Acceso correcto',usuario:{id:f.IdUsuario,nombre:f.NombreUsuario,rol:f.Rol}};
   },{publica:true});
   ruta('post','logout',(c,r,u,res)=>{sesiones.delete(cookie(r));res.clearCookie('ac_sid',{path:'/'});return {mensaje:'Sesión cerrada'};},{publica:true});
   ruta('get','sesion',(c,r,u)=>({usuario:u}));
+  // Las contraseñas nunca se devuelven al navegador ni se guardan en texto plano.
+  function administrador(u){if(u.Rol!=='Administrador')fallo('Se requiere el rol Administrador.',403);}
+  function nuevaClave(f){
+    const clave=f.nueva;
+    if(typeof clave!=='string'||clave.length<12||clave.length>128||clave!==clave.trim())
+      fallo('La nueva contraseña debe tener entre 12 y 128 caracteres, sin espacios al inicio o al final.');
+    if(clave!==f.confirmacion)fallo('Las contraseñas nuevas no coinciden.');
+    return clave;
+  }
+  async function comprobarClave(c,u,actual){
+    if(typeof actual!=='string'||!actual.trim()||actual.length>255)fallo('Ingresa tu contraseña actual.');
+    const f=await registro(c,'USUARIOS','IdUsuario',u.IdUsuario,true);
+    if(!await coincide(actual,f.ClaveHash))fallo('La contraseña actual es incorrecta.');
+    return f;
+  }
+  ruta('put','cuenta/clave',async(c,r,u)=>{
+    const clave=nuevaClave(r.body),f=await comprobarClave(c,u,r.body.actual);
+    if(await coincide(clave,f.ClaveHash))fallo('Elige una contraseña diferente a la actual.');
+    await c.execute('UPDATE USUARIOS SET ClaveHash=? WHERE IdUsuario=?',[await hash(clave),u.IdUsuario]);
+    return {mensaje:'Contraseña actualizada. Ingresa nuevamente.'};
+  });
+  ruta('get','usuarios',async(c,r,u)=>{
+    administrador(u);
+    return {usuarios:await filas(c,'SELECT u.IdUsuario,u.NombreUsuario,u.Rol,u.Estado,e.Estado AS EstadoEmpleado FROM USUARIOS u JOIN EMPLEADOS e ON e.IdEmpleado=u.IdEmpleado ORDER BY u.NombreUsuario')};
+  });
+  ruta('put','usuarios/:id/clave',async(c,r,u)=>{
+    administrador(u);
+    if(r.params.id===u.IdUsuario)fallo('Usa Cambiar mi contraseña para tu propia cuenta.');
+    const clave=nuevaClave(r.body);
+    await comprobarClave(c,u,r.body.actual);
+    const f=await registro(c,'USUARIOS','IdUsuario',r.params.id,true);
+    if(await coincide(clave,f.ClaveHash))fallo('Elige una contraseña diferente a la anterior.');
+    await c.execute('UPDATE USUARIOS SET ClaveHash=? WHERE IdUsuario=?',[await hash(clave),f.IdUsuario]);
+    return {mensaje:'Contraseña restablecida correctamente.'};
+  });
+  ruta('put','usuarios/:id/estado',async(c,r,u)=>{
+    administrador(u);
+    if(r.params.id===u.IdUsuario)fallo('No puedes modificar el estado de tu propia cuenta.');
+    const estado=opcion(r.body.Estado,['A','I'],'estado');
+    await comprobarClave(c,u,r.body.actual);
+    const f=await registro(c,'USUARIOS','IdUsuario',r.params.id,true);
+    const empleado=await registro(c,'EMPLEADOS','IdEmpleado',f.IdEmpleado);
+    if(estado==='A'&&empleado.Estado!=='A')fallo('El empleado está inactivo. No se puede activar su cuenta.');
+    // Rotar el hash no es necesario al cambiar el estado: las sesiones se revocan.
+    await c.execute('UPDATE USUARIOS SET Estado=? WHERE IdUsuario=?',[estado,f.IdUsuario]);
+    for(const [token,s] of sesiones)if(s.id===f.IdUsuario)sesiones.delete(token);
+    return {mensaje:estado==='A'?'Cuenta activada.':'Cuenta desactivada.'};
+  });
+
   ruta('get','base-datos',async c=>({base_datos:(await uno(c,'SELECT DATABASE() AS nombre')).nombre}));
   ruta('get','reportes',(c,r)=>require('./reportes').reportes(c,r.query));
   ruta('get','dashboard',async c=>({

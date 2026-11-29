@@ -8,6 +8,7 @@ function error(campo,mensaje){campo.setAttribute('aria-invalid',mensaje?'true':'
 function validar(formulario){
  let correcto=true;
  for(const campo of formulario.querySelectorAll('input,select,textarea')){
+  if(campo.disabled)continue;
   let mensaje='';
   if(campo.required&&!campo.value.trim())mensaje='Completa este campo.';
   else if(campo.validity.typeMismatch)mensaje='Escribe un correo válido, por ejemplo nombre@correo.com.';
@@ -70,7 +71,14 @@ function filas(tabla, datos, columnas, vacio) {
   }
 }
 if (location.pathname.includes('/paginas/')) {
-  api('sesion').catch(e=>aviso(e.message));
+  api('sesion').then(({usuario})=>{
+    const salir=sel('#salir');
+    if(salir){
+      const enlace=document.createElement('a');enlace.href='cuenta.html';enlace.textContent='Mi cuenta';
+      if(location.pathname.endsWith('/cuenta.html'))enlace.setAttribute('aria-current','page');
+      salir.before(enlace);
+    }
+  }).catch(e=>aviso(e.message));
   sel('#salir')?.addEventListener('click',async e=>{
     e.preventDefault();
     try { await api('logout','POST'); location.replace('../index.html'); }

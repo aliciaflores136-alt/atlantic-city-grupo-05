@@ -21,3 +21,8 @@ FrontEnd/paginas y FrontEnd/js contienen pantallas y eventos. servidor/iniciar.j
 
 ## Repositorio
 El grupo puede abrir esta carpeta en GitHub Desktop y publicar en su repositorio de clase. Mantener .env y las contraseñas fuera del repositorio. El código de las primeras actividades usó Flask; esta entrega se inicia con Node.js. El material histórico de esas actividades permanece en el ZIP original.
+
+## Mi cuenta y administración de usuarios
+En el menú de cualquier pantalla, abrir Mi cuenta. Todos los usuarios pueden cambiar su contraseña comprobando la actual y confirmando la nueva (12 a 128 caracteres). Después deberán iniciar sesión otra vez. Solo el rol Administrador puede ver las cuentas, restablecer claves ajenas o activar/desactivar usuarios; debe confirmar su propia contraseña. No puede desactivar su propia cuenta ni activar una cuenta vinculada a un empleado inactivo. El cambio conserva el método PBKDF2 del proyecto y no requiere modificar las tablas ni volver a preparar MySQL. Las sesiones anteriores de las cuentas afectadas dejan de ser válidas. El respaldo SQL con las claves actualizadas debe permanecer privado.
+
+Las pruebas de cuentas se incluyen en npm test y simulan la conexión. Para confirmar la persistencia, probar el cambio de contraseña en el navegador con MySQL y comprobar el acceso con la nueva clave.
