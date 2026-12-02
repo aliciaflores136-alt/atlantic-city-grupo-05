@@ -1,28 +1,71 @@
-# Atlantic City · Gestión de clientes
-Proyecto académico IDAT, Grupo 5. La versión final usa Node.js, Express, Bootstrap, JavaScript y MySQL. Los datos son de demostración.
+# Modernización del Sistema de Gestión de Clientes en Atlantic City
 
-## Iniciar en Windows
-1. Descomprimir todo el ZIP en una carpeta. Tener MySQL Server 8 iniciado, Node.js 22.12 o posterior con npm y conexión a Internet para instalar las dependencias una vez. Workbench sirve para revisar los resultados.
-2. Abrir PREPARAR.bat. En el Bloc de notas completar MYSQL_USUARIO y MYSQL_CLAVE con la cuenta de MySQL de esta computadora. Guardar y cerrar. Si la clave contiene # o espacios, encerrarla entre comillas. Se usa la base separada atlantic_city_final. La cuenta de instalación necesita crear la base, sus tablas y filas.
-3. La consola crea las tablas, carga los datos y muestra una contraseña distinta para cada cuenta nueva. Guardar en privado la de lrojas (Administrador). rdiaz es Operador. La contraseña de MySQL solo se usa para la conexión del servidor.
-4. Abrir INICIAR.bat. Esperar el enlace y abrir http://127.0.0.1:3000/interfaz/index.html. Mantener la ventana abierta. Ingresar con la cuenta del piloto.
-5. En Panel principal, abrir Clientes y buscar 70000002. Debe aparecer C002. En Workbench seleccionar atlantic_city_final como esquema predeterminado y abrir base_datos/comprobar.sql.
-6. En siguientes sesiones basta con iniciar MySQL y abrir INICIAR.bat. Repetir la preparación conserva las cuentas y registros existentes. Ante un fallo, leer la primera línea de error antes de cerrar la ventana.
+Proyecto académico del Grupo 05 de IDAT, segundo ciclo. Este piloto permite buscar la ficha de un cliente, consultar sus visitas, registrar juegos y pagos, seguir el uso de una cortesía y atender consultas. Funciona en la computadora donde se instala y usa datos de demostración.
 
-## Terminal
-Desde la carpeta donde está package.json, copiar .env.example a .env y completar los datos. Ejecutar npm install, npm run preparar, npm start. Para una instalación del grupo conservar package-lock.json generado por npm install. Para usar otro puerto, modificar PORT en .env.
+## Primera instalación en Windows
 
-## Pruebas
-COMPROBAR.bat ejecuta npm test (reglas aisladas) y npm run verificar:mysql (ensayo HTTP sobre Express y MySQL). El segundo crea una base nueva ac_ensayo_... y conserva los movimientos para revisarlos en Workbench. No altera la base del piloto. El recorrido de campaña necesita una fecha dentro de su vigencia, del 01/11/2026 al 31/12/2027. El acceso caduca a las ocho horas o al reiniciar el servidor.
-En el panel se consultan datos, reportes por fechas y clientes con un mínimo de visitas. En Marketing solo el administrador puede modificar el segmento. La aplicación registra una visita, todos sus juegos, pagos y usos en una sola transacción. La fecha de entrada de una visita con cupón debe ser posterior o igual a su aceptación.
+**Antes de empezar**, ten instalado Node.js 22.12 o posterior con npm y asegúrate de que MySQL Server 8 esté iniciado. Necesitas Internet para descargar las dependencias y una cuenta de MySQL con permiso para crear la base, sus tablas y sus registros. MySQL Workbench es opcional.
 
-## Carpetas
-FrontEnd/paginas y FrontEnd/js contienen pantallas y eventos. servidor/iniciar.js configura Express y publica Bootstrap localmente. api.js contiene las rutas. reglas.js valida los campos. visitas.js conserva visitas y pagos. reportes.js calcula resultados desde SQL. base.js controla la conexión y las transacciones. base_datos contiene 20 tablas de base + 2 de campaña, el conjunto de 105 filas de referencia y consultas de comprobación. La preparación incorpora la campaña y su condición inicial por separado. pruebas contiene las verificaciones repetibles.
+1. **Descarga el proyecto.** En GitHub, abre **Code → Download ZIP**. En Windows, haz clic derecho en el ZIP y elige **Extraer todo**. Abre la carpeta extraída hasta que veas los archivos **PREPARAR.bat** e **INICIAR.bat**.
+2. **Haz doble clic en PREPARAR.bat.** La primera vez se abre el Bloc de notas con el archivo de configuración `.env`. Escribe tus datos a la derecha del signo `=` en estas dos líneas:
 
-## Repositorio
-El grupo puede abrir esta carpeta en GitHub Desktop y publicar en su repositorio de clase. Mantener .env y las contraseñas fuera del repositorio. El código de las primeras actividades usó Flask; esta entrega se inicia con Node.js. El material histórico de esas actividades permanece en el ZIP original.
+   | Línea | Qué debes escribir |
+   |---|---|
+   | `MYSQL_USUARIO=` | El usuario con el que te conectas a MySQL en esta computadora. |
+   | `MYSQL_CLAVE=` | La contraseña de ese usuario de MySQL. Si contiene espacios o el signo `#`, escríbela entre comillas dobles. |
 
-## Mi cuenta y administración de usuarios
-En el menú de cualquier pantalla, abrir Mi cuenta. Todos los usuarios pueden cambiar su contraseña comprobando la actual y confirmando la nueva (12 a 128 caracteres). Después deberán iniciar sesión otra vez. Solo el rol Administrador puede ver las cuentas, restablecer claves ajenas o activar/desactivar usuarios; debe confirmar su propia contraseña. No puede desactivar su propia cuenta ni activar una cuenta vinculada a un empleado inactivo. El cambio conserva el método PBKDF2 del proyecto y no requiere modificar las tablas ni volver a preparar MySQL. Las sesiones anteriores de las cuentas afectadas dejan de ser válidas. El respaldo SQL con las claves actualizadas debe permanecer privado.
+3. **Guarda el archivo y cierra el Bloc de notas.** La ventana de preparación continuará sola. Creará la base `atlantic_city_final` y cargará los datos de ejemplo. Busca la línea **Cuenta nueva (Administrador)** y guarda en privado la **contraseña inicial de `lrojas`**. Esa es la que usarás en la página de Atlantic City. Espera a ver **«Base preparada. Los registros existentes se conservaron.»** antes de cerrar la ventana.
+4. **Haz doble clic en INICIAR.bat.** Cuando aparezca una línea que empieza con **Abre http**, copia la dirección completa en tu navegador. Deja la ventana abierta mientras usas el sistema.
+5. **Ingresa y comprueba la instalación.** En la página de acceso, escribe `lrojas` y su contraseña inicial. Abre **Panel principal → Clientes**, busca el documento `70000002` y selecciona **Ver detalle**. Si ves la ficha **C002**, la instalación ya permite consultar los datos de ejemplo.
 
-Las pruebas de cuentas se incluyen en npm test y simulan la conexión. Para confirmar la persistencia, probar el cambio de contraseña en el navegador con MySQL y comprobar el acceso con la nueva clave.
+## Para volver a entrar otro día
+
+En la misma computadora, inicia MySQL, haz doble clic en **INICIAR.bat** y abre la dirección que muestra la ventana. Usa tu cuenta de Atlantic City y su contraseña actual. Si cambias de computadora, sigue la **primera instalación** en ese equipo. Cada instalación nueva genera sus propias contraseñas y guarda sus datos localmente.
+
+## Si aparece un problema
+
+| Qué ves | Qué hacer |
+|---|---|
+| La ventana pide instalar Node.js. | Instala Node.js 22.12 o posterior con npm. Después vuelve a abrir **PREPARAR.bat**. |
+| La preparación falla al conectar con MySQL. | Comprueba que MySQL Server esté iniciado. Abre el archivo `.env` de la carpeta del proyecto con el Bloc de notas, revisa `MYSQL_USUARIO` y `MYSQL_CLAVE`, guarda y vuelve a abrir **PREPARAR.bat**. |
+| Al iniciar aparece `listen EACCES` o `EADDRINUSE` seguido de `127.0.0.1:3000`. | El número final indica el puerto que intentó usar la página. Abre `.env` y cambia la línea `PORT=3000` por `PORT=3001`. Guarda, vuelve a abrir **INICIAR.bat** y usa el enlace nuevo. La línea `MYSQL_PORT` corresponde a la base de datos y puede conservar su valor. |
+| Al repetir la preparación ya no aparece la contraseña de `lrojas`. | La preparación conserva las cuentas existentes y solo muestra claves para cuentas nuevas. Usa la contraseña que guardaste o la que elegiste después en **Mi cuenta**. |
+
+## Qué se puede probar en el piloto
+
+| Pantalla | Ejemplo |
+|---|---|
+| Clientes | Buscar una ficha por documento, actualizar sus datos y consultar su historial. |
+| Marketing, dentro de Clientes | Con el rol Administrador, seleccionar el segmento de la campaña de cortesía. |
+| Visitas y juegos | Registrar una visita con sus juegos, gastos, premios y pagos. Si se aplica un cupón, la entrada debe ser igual o posterior a su aceptación. La visita y sus movimientos se guardan juntos. |
+| Atención al cliente | Abrir un caso, registrar una respuesta y actualizar su estado. |
+| Panel principal | Consultar reportes por fechas y filtrar clientes por su número mínimo de visitas. |
+| Mi cuenta | Cambiar la contraseña propia. El administrador también puede gestionar otras cuentas. |
+
+<details>
+<summary><strong>Para revisar el código y ejecutar las pruebas</strong></summary>
+
+La versión final usa HTML, CSS, JavaScript y Bootstrap para las pantallas, Node.js con Express para el servidor y MySQL 8 para guardar los datos. Flask se utilizó en una etapa anterior.
+
+| Carpeta | Qué contiene |
+|---|---|
+| `FrontEnd/paginas` y `FrontEnd/js` | Pantallas y acciones de los botones y formularios. |
+| `servidor` | Inicio de la aplicación, rutas, validaciones, visitas, reportes y conexión a MySQL. |
+| `base_datos` | Estructura de las tablas, datos de demostración y consultas. El piloto parte de 20 tablas base y 105 filas de referencia. La preparación incorpora dos tablas de campaña y su condición inicial. |
+| `pruebas` | Verificaciones de las reglas, las cuentas y la conexión entre la aplicación y MySQL. |
+
+**Inicio por terminal.** Como alternativa a los archivos de Windows, abre una terminal en la carpeta que contiene `package.json`. En la primera instalación, copia `.env.example` con el nombre `.env`, completa los datos de MySQL y ejecuta estos comandos, uno por uno:
+
+```sh
+npm install
+npm run preparar
+npm start
+```
+
+**Pruebas.** Con MySQL iniciado y la configuración lista, abre **COMPROBAR.bat**. Primero ejecuta `npm test` para comprobar reglas y cuentas. Después ejecuta `npm run verificar:mysql`, que crea una base de ensayo separada con el prefijo `ac_ensayo_`. Para probar la campaña, usa una fecha dentro de su vigencia, del 01/11/2026 al 31/12/2027. Para revisar el piloto en Workbench, selecciona `atlantic_city_final` como esquema predeterminado y abre `base_datos/comprobar.sql`.
+
+**Cuentas.** Las cuentas de ejemplo incluyen `lrojas` (Administrador) y `rdiaz` (Operador). En **Mi cuenta**, cada usuario puede confirmar su contraseña actual y elegir una nueva de 12 a 128 caracteres. El cambio cierra sus sesiones anteriores. El administrador puede restablecer claves ajenas y activar o desactivar cuentas confirmando su propia contraseña. La aplicación impide desactivar la cuenta propia o activar la de un empleado inactivo. Las sesiones caducan a las ocho horas o al reiniciar el servidor. Las pruebas automáticas de cuentas simulan la conexión. Para comprobar el guardado real de una nueva clave, cambia la contraseña en la página y vuelve a ingresar con ella.
+
+Conserva `package-lock.json` para compartir las versiones de las dependencias. Guarda en privado el archivo `.env`, las contraseñas y cualquier respaldo de la base que contenga datos de acceso.
+
+</details>
