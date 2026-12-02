@@ -76,7 +76,11 @@ if (location.pathname.includes('/paginas/')) {
     if(salir){
       const enlace=document.createElement('a');enlace.href='cuenta.html';enlace.textContent='Mi cuenta';
       if(location.pathname.endsWith('/cuenta.html'))enlace.setAttribute('aria-current','page');
-      salir.before(enlace);
+      const promociones = document.createElement('a');
+      promociones.href = 'promociones.html';
+      promociones.textContent = 'Promociones';
+      if (location.pathname.endsWith('/promociones.html')) promociones.setAttribute('aria-current','page');
+      salir.before(promociones, enlace);
     }
   }).catch(e=>aviso(e.message));
   sel('#salir')?.addEventListener('click',async e=>{
@@ -85,3 +89,4 @@ if (location.pathname.includes('/paginas/')) {
     catch (err) { aviso(err.message); }
   });
 }
+

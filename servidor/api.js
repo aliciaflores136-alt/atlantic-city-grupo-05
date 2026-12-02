@@ -174,6 +174,46 @@ function instalar(app,db) {
     return {nombre:p.Nombre,IdSegmento:s.IdSegmento,segmentos:await filas(c,'SELECT * FROM SEGMENTOS_CLIENTES ORDER BY Segmento')};
   }
   ruta('get','marketing/campana',regla);ruta('put','marketing/campana',regla);
+  async function destinatarios(c, f) {
+    const segmento = texto(f.segmento,10,'segmento');
+    const consulta = "SELECT IdCliente,Nombres,Apellidos FROM CLIENTES c WHERE Estado='A' AND IdSegmento=?";
+    if (!f.desde && !f.hasta && !f.minimo) return filas(c,consulta+' ORDER BY IdCliente',[segmento]);
+    const desde = momento(f.desde+'T00:00');
+    const hasta = momento(f.hasta+'T23:59:59');
+    const minimo = Number(f.minimo);
+    if (hasta < desde || !Number.isSafeInteger(minimo) || minimo < 1)
+      fallo('Completa un periodo válido y un mínimo de visitas mayor que cero.');
+    return filas(c,consulta+' AND (SELECT COUNT(*) FROM VISITAS v WHERE v.IdCliente=c.IdCliente AND v.FechaHoraInicio BETWEEN ? AND ?) >= ? ORDER BY IdCliente',
+      [segmento,desde,hasta,minimo]);
+  }
+  ruta('get','marketing/destinatarios',async (c,r,u) => {
+    administrador(u);
+    return {clientes:await destinatarios(c,r.query)};
+  });
+  ruta('post','marketing/campanas',async (c,r,u) => {
+    administrador(u);
+    const f = r.body;
+    const nombre = texto(f.nombre,100,'nombre');
+    const beneficio = texto(f.beneficio,250,'beneficio');
+    const inicio = momento(f.inicio + 'T00:00').slice(0,10);
+    const fin = momento(f.fin + 'T00:00').slice(0,10);
+    const fecha = ahora();
+    if (fin < inicio || fin < fecha.slice(0,10)) fallo('Revisa el fin de vigencia de la campaña.');
+    const segmento = await registro(c,'SEGMENTOS_CLIENTES','IdSegmento',texto(f.segmento,10,'segmento'),true);
+    const repetida = await uno(c,'SELECT IdPromocion FROM PROMOCIONES WHERE Nombre=? AND FechaInicio=? AND FechaFin=? AND Condiciones=? FOR UPDATE',
+      [nombre,inicio,fin,segmento.Segmento]);
+    if (repetida) fallo('La campaña ya existe para ese segmento y periodo.',409);
+    const clientes = await destinatarios(c,f);
+    if (!clientes.length) fallo('Ningún cliente activo cumple las condiciones.');
+    const codigo = id('PM');
+    await insertar(c,'PROMOCIONES',{IdPromocion:codigo,Nombre:nombre,Beneficio:beneficio,
+      Descripcion:'Campaña académica',Condiciones:segmento.Segmento,FechaInicio:inicio,FechaFin:fin,Estado:'A',MaxUsosPorCliente:1});
+    for (const cliente of clientes) {
+      await insertar(c,'CLIENTES_PROMOCIONES',{IdAsignacion:id('CP'),IdCliente:cliente.IdCliente,
+        IdPromocion:codigo,FechaAsignacion:fecha});
+    }
+    return {mensaje:'Campaña '+codigo+' guardada. Clientes asignados: '+clientes.length+'.'};
+  },{estado:201});
   ruta('get','clientes/:id/promociones',async(c,r)=>({promociones:await filas(c,'SELECT a.*,p.Nombre,p.FechaInicio,p.FechaFin,p.Estado,p.MaxUsosPorCliente FROM CLIENTES_PROMOCIONES a JOIN PROMOCIONES p ON p.IdPromocion=a.IdPromocion WHERE a.IdCliente=?',[r.params.id])}));
   ruta('post','promociones/asignaciones',async(c,r)=>{
     const f=r.body;if(f.IdPromocion===campana)fallo('La campaña se asigna automáticamente.',409);
@@ -208,3 +248,4 @@ function instalar(app,db) {
   ruta('post','clientes/:id/beneficio/aceptar',(c,r)=>beneficio(c,r,true));
 }
 module.exports={instalar};
+

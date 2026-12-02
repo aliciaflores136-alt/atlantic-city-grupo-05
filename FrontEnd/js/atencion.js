@@ -3,8 +3,15 @@ async function cargarAtencion() {
   const cliente=id=>nombre(clientes.find(c=>c.IdCliente===id) || {Nombres:id,Apellidos:''});
   if (sel('#lista-casos')) {
     const {atenciones}=await api('atenciones');
-    filas(sel('#lista-casos'),atenciones,c=>[seguro(cliente(c.IdCliente)),seguro(c.Asunto),seguro(c.Estado),
-      enlace('seguimiento',c.IdAtencion,'Ver seguimiento')],'No hay casos registrados.');
+    const filtro = sel('#filtro-estado');
+    function mostrarCasos() {
+      const visibles = atenciones.filter(c => !filtro.value || c.Estado === filtro.value);
+      filas(sel('#lista-casos'), visibles, c => [seguro(cliente(c.IdCliente)), seguro(c.Asunto),
+        seguro(c.Estado), enlace('seguimiento', c.IdAtencion, 'Ver seguimiento')],
+        'No hay casos para este filtro.');
+    }
+    filtro.addEventListener('change', mostrarCasos);
+    mostrarCasos();
   } else if (sel('#caso')) {
     const {visitas}=await api('visitas');
     opciones(sel('#clienteId'),clientes.filter(c=>c.Estado==='A'),'IdCliente',nombre);
@@ -15,6 +22,8 @@ async function cargarAtencion() {
     sel('#clienteId').addEventListener('change',cargarVisitas);
     cargarVisitas();
     sel('#estado').value='Pendiente';
+    const asunto = new URLSearchParams(location.search).get('asunto');
+    if (asunto) sel('#asunto').value = asunto.slice(0,100);
     alEnviar(sel('#caso'),async f=>{
       await api('atenciones','POST',{IdCliente:f.clienteId,IdVisita:f.visitaId,Asunto:f.asunto,
         Estado:f.estado,Descripcion:f.descripcion,TipoAtencion:f.tipo});
@@ -35,3 +44,4 @@ async function cargarAtencion() {
   }
 }
 cargarAtencion().catch(e=>aviso(e.message));
+

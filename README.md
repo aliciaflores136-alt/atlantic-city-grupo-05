@@ -69,3 +69,11 @@ npm start
 Conserva `package-lock.json` para compartir las versiones de las dependencias. Guarda en privado el archivo `.env`, las contraseñas y cualquier respaldo de la base que contenga datos de acceso.
 
 </details>
+
+
+## Promociones y seguimiento para la exposición
+Abre **Promociones** en el menú. Cada ficha incluye su canal y enlace público. **Registrar consulta** lleva el asunto a Atención. Elige el cliente de práctica, escribe la consulta y guarda. En **Atención al cliente**, elige un estado, abre **Ver seguimiento** y guarda la respuesta. **Todos** recupera la lista completa.
+
+Con la cuenta de administrador, entra en **Promociones → Administrar campañas del piloto**. Elige una referencia, define el beneficio y las fechas de la práctica, selecciona el segmento y pulsa **Ver destinatarios**. Opcionalmente, completa los tres campos del filtro de visitas. **Crear y asignar al segmento** guarda las asignaciones en MySQL. En una nueva visita del cliente, la campaña aparece en el selector del juego. La participación, los premios y los canjes reales dependen del operador. El piloto solo registra la práctica.
+
+Las tres pruebas del plan se ejecutan con `npm run test:actividad5`.

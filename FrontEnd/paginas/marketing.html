@@ -28,6 +28,27 @@
                 <select id="segmento" required class=" form-select"></select>
                 <div class="acciones"><button>Guardar condición</button></div>
             </form>
+            <form class="tarjeta" id="nueva" hidden>
+                <h2>Crear y asignar una campaña de práctica</h2>
+                <p>Las fechas y el segmento son decisiones del grupo para el piloto.</p>
+                <div class="rejilla">
+                    <label>Referencia publicada (opcional)<select id="referencia"><option value="">Campaña propia</option><option>Sorteo Atlantic VIP Royal</option><option>Regalo de cumpleaños de Atlantic Club</option></select></label>
+                    <label>Nombre de la campaña<input name="nombre" maxlength="100" required></label>
+                    <label>Beneficio<input name="beneficio" maxlength="250" required></label>
+                    <label>Inicio de vigencia<input type="date" name="inicio" required></label>
+                    <label>Fin de vigencia<input type="date" name="fin" required></label>
+                    <label>Segmento<select name="segmento" required></select></label>
+                </div>
+                <details><summary>Filtrar por visitas durante un periodo</summary>
+                    <label>Desde<input type="date" name="desde"></label>
+                    <label>Hasta<input type="date" name="hasta"></label>
+                    <label>Mínimo de visitas<input type="number" min="1" step="1" name="minimo"></label>
+                </details>
+                <button type="button" id="preview">Ver destinatarios</button>
+                <p id="destinatarios" role="status"></p>
+                <button type="submit">Crear y asignar al segmento</button>
+                <p role="status" id="resultado"></p>
+            </form>
             <p role="status" id="estado"></p>
             <a href="clientes.html">Volver a Clientes</a>
         </main>
