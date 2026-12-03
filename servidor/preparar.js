@@ -32,6 +32,7 @@ async function preparar() {
     });
     for(const [u,r,k] of cuentas)console.log('Cuenta nueva (%s): %s | contraseña inicial: %s',r,u,k);
     await conexion.query(sql('03_promocion_automatica.sql'));
+    await conexion.query(sql('04_portal.sql'));
     console.log('Base preparada. Los registros existentes se conservaron.');
   }finally{await conexion.end();}
 }

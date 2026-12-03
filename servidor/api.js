@@ -25,6 +25,7 @@ function instalar(app,db) {
       }catch(e){next(e);}
     });
   }
+  require('./portal').instalarPortal(ruta);
   ruta('get','estado',()=>({mensaje:'Backend de Atlantic City funcionando'}),{publica:true});
   ruta('post','login',async(c,r,u,res)=>{
     sesiones.delete(cookie(r));

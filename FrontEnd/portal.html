@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal del cliente | Atlantic City</title><link rel="stylesheet" href="css/estilos.css"></head>
+<body><header><div class="marca"><img src="recursos/logo.png" alt="Atlantic City Casino"></div>
+<nav aria-label="Portal del cliente"><a href="index.html" id="volver">Acceso del personal</a><button hidden id="salirPortal">Salir del portal</button></nav></header>
+<main><h1>Portal del cliente</h1><p id="aviso" role="status"></p>
+<form class="tarjeta portal-acceso" id="ingreso"><h2>Ingresar a mi portal</h2><label for="llave">Clave personal</label>
+<input required type="password" id="llave" autocomplete="current-password"><p>Usa la clave que te entregó el personal de Atlantic City.</p><button>Ingresar</button></form>
+<div id="portal" hidden><h2 id="saludo"></h2><nav class="pestanas" aria-label="Mi portal"><button data-vista="ofertas">Mis promociones</button><button data-vista="casos">Mis consultas</button></nav>
+<section class="tarjeta" id="ofertas"><h2>Mis promociones</h2><div id="lista-ofertas"></div></section>
+<section class="tarjeta" id="casos" hidden><h2>Mis consultas</h2><div id="lista-consultas"></div><button type="button" id="nueva">Nueva consulta</button>
+<form id="pregunta" hidden><label for="asunto">Asunto</label><input id="asunto" maxlength="100" required><label for="descripcion">¿Qué deseas consultar?</label>
+<textarea id="descripcion" maxlength="600" required></textarea><button>Enviar consulta</button></form></section></div></main><script src="js/portal.js"></script></body></html>
