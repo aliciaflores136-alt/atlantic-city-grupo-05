@@ -30,6 +30,25 @@ En la misma computadora, inicia MySQL, haz doble clic en **INICIAR.bat** y abre 
 | La preparación falla al conectar con MySQL. | Comprueba que MySQL Server esté iniciado. Abre el archivo `.env` de la carpeta del proyecto con el Bloc de notas, revisa `MYSQL_USUARIO` y `MYSQL_CLAVE`, guarda y vuelve a abrir **PREPARAR.bat**. |
 | Al iniciar aparece `listen EACCES` o `EADDRINUSE` junto a `127.0.0.1:3000`. | Sigue los pasos de [Cambiar el puerto en Windows](#cambiar-el-puerto-en-windows). |
 | Al repetir la preparación ya no aparece la contraseña de `lrojas`. | La preparación conserva las cuentas existentes y solo muestra claves para cuentas nuevas. Usa la contraseña que guardaste o la que elegiste después en **Mi cuenta**. |
+| Al ingresar aparece «Credenciales incorrectas o cuenta inactiva». | Usa la clave de Atlantic City de esta instalación. Si perdiste la de `lrojas`, sigue los pasos para [restablecer la contraseña](#restablecer-la-contraseña-de-lrojas-en-windows). |
+
+### Restablecer la contraseña de lrojas en Windows
+
+Si **PREPARAR.bat** muestra «Base preparada. Los registros existentes se conservaron», la preparación terminó correctamente. La contraseña inicial solo aparece cuando se crea la cuenta. La clave de MySQL del archivo `.env` sirve para conectar el programa con la base de datos.
+
+Si administras esta instalación y perdiste la clave de `lrojas`:
+
+1. Cierra la ventana de **INICIAR.bat** si el sistema está abierto. Deja MySQL encendido.
+2. Abre la carpeta donde están **PREPARAR.bat** e **INICIAR.bat**. Haz clic en la barra de direcciones del Explorador de archivos, escribe `cmd` y pulsa **Enter**.
+3. Copia la línea completa del siguiente bloque, pégala en la ventana negra y pulsa **Enter** una sola vez. El comando cambia únicamente la contraseña de `lrojas` si la cuenta y su empleado están activos.
+
+```cmd
+node --env-file=.env -e "const {pool}=require('./servidor/base'); const {hash}=require('./servidor/reglas'); const clave=require('node:crypto').randomBytes(12).toString('base64url'); (async()=>{const [r]=await pool.execute('UPDATE USUARIOS u JOIN EMPLEADOS e ON e.IdEmpleado=u.IdEmpleado SET u.ClaveHash=? WHERE u.NombreUsuario=? AND u.Estado=? AND e.Estado=?',[await hash(clave),'lrojas','A','A']); console.log(r.affectedRows===1?'Nueva clave de lrojas: '+clave:'No se encontro una cuenta y empleado activos para lrojas.');})().catch(e=>console.error('Error:',e.code||e.message)).finally(()=>pool.end());"
+```
+
+4. Cuando veas **Nueva clave de lrojas**, guarda en privado la clave que aparece después de los dos puntos. Ejecuta **INICIAR.bat**, abre la dirección que indica e ingresa con `lrojas` y esa clave. Después puedes elegir tu propia contraseña en **Mi cuenta**.
+
+Si el comando indica que no encontró la cuenta y el empleado activos, comprueba que abriste la carpeta que usas para iniciar el sistema. Si es la correcta, pide al responsable de la instalación que revise el estado de la cuenta y del empleado.
 
 ### Cambiar el puerto en Windows
 
