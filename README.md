@@ -28,8 +28,18 @@ En la misma computadora, inicia MySQL, haz doble clic en **INICIAR.bat** y abre 
 |---|---|
 | La ventana pide instalar Node.js. | Instala Node.js 22.12 o posterior con npm. Después vuelve a abrir **PREPARAR.bat**. |
 | La preparación falla al conectar con MySQL. | Comprueba que MySQL Server esté iniciado. Abre el archivo `.env` de la carpeta del proyecto con el Bloc de notas, revisa `MYSQL_USUARIO` y `MYSQL_CLAVE`, guarda y vuelve a abrir **PREPARAR.bat**. |
-| Al iniciar aparece `listen EACCES` o `EADDRINUSE` seguido de `127.0.0.1:3000`. | El número final indica el puerto que intentó usar la página. Abre `.env` y cambia la línea `PORT=3000` por `PORT=3001`. Guarda, vuelve a abrir **INICIAR.bat** y usa el enlace nuevo. La línea `MYSQL_PORT` corresponde a la base de datos y puede conservar su valor. |
+| Al iniciar aparece `listen EACCES` o `EADDRINUSE` junto a `127.0.0.1:3000`. | Sigue los pasos de [Cambiar el puerto en Windows](#cambiar-el-puerto-en-windows). |
 | Al repetir la preparación ya no aparece la contraseña de `lrojas`. | La preparación conserva las cuentas existentes y solo muestra claves para cuentas nuevas. Usa la contraseña que guardaste o la que elegiste después en **Mi cuenta**. |
+
+### Cambiar el puerto en Windows
+
+Si la preparación mostró «Base preparada» y el error aparece al abrir **INICIAR.bat** o al ejecutar `npm start`, basta con cambiar el puerto de la página y volver a iniciarla. En `127.0.0.1:3000`, **3000** es el puerto que el programa intentó usar.
+
+1. Si la ventana dice «Presione una tecla para continuar», presiona **Enter**. En el Explorador de archivos, abre la carpeta donde ves **INICIAR.bat**.
+2. Haz clic en la barra de direcciones de esa carpeta, escribe `cmd` y presiona **Enter**. En la ventana negra escribe `notepad .env` y presiona **Enter** para abrir la configuración de esta computadora.
+3. Busca la línea que empieza con `PORT=` y cámbiala a `PORT=8081`. Si falta, agrégala al final. La línea `MYSQL_PORT` configura la conexión a la base de datos. Guarda con **Ctrl + S** y cierra el Bloc de notas.
+4. En la misma ventana negra escribe `npm start` y presiona **Enter**. Cuando aparezca **Abre http**, copia la dirección completa en el navegador y deja la ventana abierta.
+5. Si aparece el mismo error con **8081**, prueba con `PORT=8082`, guarda y vuelve a iniciar. Usa siempre la dirección que muestre el programa al arrancar.
 
 ## Qué se puede probar en el piloto
 
