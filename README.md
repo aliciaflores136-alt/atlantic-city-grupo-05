@@ -18,6 +18,15 @@ Proyecto académico del Grupo 05 de IDAT, segundo ciclo. Este piloto permite bus
 4. **Haz doble clic en INICIAR.bat.** Cuando aparezca una línea que empieza con **Abre http**, copia la dirección completa en tu navegador. Deja la ventana abierta mientras usas el sistema.
 5. **Ingresa y comprueba la instalación.** En la página de acceso, escribe `lrojas` y su contraseña inicial. Abre **Panel principal → Clientes**, busca el documento `70000002` y selecciona **Ver detalle**. Si ves la ficha **C002**, la instalación ya permite consultar los datos de ejemplo.
 
+## Portal del cliente y área del personal
+
+Al actualizar una instalación anterior, cierra el servidor, conserva tu archivo `.env` y ejecuta **PREPARAR.bat** una vez. Después abre **INICIAR.bat**. La preparación agrega el acceso del cliente y permite registrar consultas que vienen directamente del portal.
+
+1. El administrador ingresa por **Acceso del personal**. En **Clientes** busca el documento de práctica `70000002`, abre **Ver detalle → Acceso al portal del cliente** y genera una clave. Entrégala al titular en privado. Generar otra invalida la anterior.
+2. En otra ventana privada abre la dirección de inicio y elige **Soy cliente · Abrir mi portal**. Ingresa la clave. En **Mis promociones** se muestran las campañas vigentes asignadas a esa ficha. En **Mis consultas → Nueva consulta**, escribe y envía una pregunta.
+3. Desde la ventana del personal, abre **Atención → Ver seguimiento**, registra la respuesta, selecciona el estado y guarda. El cliente vuelve a pulsar **Mis consultas** para ver la respuesta.
+4. Para mostrar una campaña, el administrador abre **Promociones → Administrar campañas del piloto**, elige un segmento con clientes activos, revisa los destinatarios y guarda la campaña con vigencia actual. Los clientes incluidos la ven en su portal.
+
 ## Para volver a entrar otro día
 
 En la misma computadora, inicia MySQL, haz doble clic en **INICIAR.bat** y abre la dirección que muestra la ventana. Usa tu cuenta de Atlantic City y su contraseña actual. Si cambias de computadora, sigue la **primera instalación** en ese equipo. Cada instalación nueva genera sus propias contraseñas y guarda sus datos localmente.

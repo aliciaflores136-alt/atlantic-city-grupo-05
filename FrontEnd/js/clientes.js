@@ -36,3 +36,14 @@ async function cargarCliente() {
   } else noEncontrado();
 }
 cargarCliente().catch(e=>aviso(e.message));
+
+if(sel('#acceso-cliente')){
+  api('sesion').then(({usuario})=>{sel('#acceso-cliente').hidden=usuario.Rol!=='Administrador';}).catch(e=>aviso(e.message));
+  sel('#generar-clave').onclick=async function(){
+    if(!window.confirm('¿Generar una clave para este cliente? Reemplazará su clave anterior.'))return;
+    this.disabled=true;
+    try{const {clave}=await api('clientes/'+encodeURIComponent(registroId)+'/acceso-portal','POST',{});
+      sel('#clave-generada').textContent='Clave personal: '+clave;
+    }catch(e){aviso(e.message);}finally{this.disabled=false;}
+  };
+}

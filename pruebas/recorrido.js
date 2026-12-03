@@ -43,6 +43,7 @@ async function probar(base,usuario,clave) {
   const d=await api('dashboard');assert.equal(d.clientes,d0.clientes+1);assert.equal(d.visitas,d0.visitas+1);assert.equal(d.casos_pendientes,d0.casos_pendientes);
   const rep=await api('reportes?minimo=1');assert.equal(Number(rep.clientes.find(x=>x.IdCliente===c).Gasto),40);
   assert.ok(rep.promociones.find(x=>x.IdPromocion==='PA04A').Usos>=1);console.log('07 Panel y reportes: correctos');
+  await require('./portal').probarPortal(base,api);console.log('Portal: dos clientes, consulta, respuesta, permisos y cierre correctos');
   await api('logout','POST');await api('sesion','GET',null,401);console.log('08 Cierre de sesión: correcto');
 }
 module.exports={probar};
