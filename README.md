@@ -2,6 +2,10 @@
 
 Proyecto académico del Grupo 05 de IDAT, segundo ciclo. Este piloto permite buscar la ficha de un cliente, consultar sus visitas, registrar juegos y pagos, seguir el uso de una cortesía y atender consultas. Funciona en la computadora donde se instala y usa datos de demostración.
 
+## Entrega final del Grupo 05 (2026-III)
+
+Para revisar el piloto con el **portal del cliente**, abre la [versión de entrega con el README actualizado](https://github.com/aliciaflores136-alt/atlantic-city-grupo-05/tree/32854cfa13ebe71dc808e2bf131fa0b27cf40875). Desde esa página elige **Code → Download ZIP**. La rama de entrega es `portal-cliente-y-personal`; contiene el mismo código de aplicación y pruebas que la revisión `7112230` del manual. El inicio muestra **Soy cliente · Abrir mi portal**. Los filtros de actividad están en **Reportes**. Sigue las instrucciones de esa versión para repetir la demostración.
+
 ## Primera instalación en Windows
 
 **Antes de empezar**, ten instalado Node.js 22.12 o posterior con npm y asegúrate de que MySQL Server 8 esté iniciado. Necesitas Internet para descargar las dependencias y una cuenta de MySQL con permiso para crear la base, sus tablas y sus registros. MySQL Workbench es opcional.
