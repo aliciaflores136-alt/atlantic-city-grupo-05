@@ -2,9 +2,7 @@
 
 Proyecto académico del Grupo 05 de IDAT, segundo ciclo. Este piloto permite buscar la ficha de un cliente, consultar sus visitas, registrar juegos y pagos, seguir el uso de una cortesía y atender consultas. Funciona en la computadora donde se instala y usa datos de demostración.
 
-## Entrega final del Grupo 05 (2026-III)
-
-Para revisar el piloto con el **portal del cliente**, abre la [versión de entrega con el README actualizado](https://github.com/aliciaflores136-alt/atlantic-city-grupo-05/tree/32854cfa13ebe71dc808e2bf131fa0b27cf40875). Desde esa página elige **Code → Download ZIP**. La rama de entrega es `portal-cliente-y-personal`; contiene el mismo código de aplicación y pruebas que la revisión `7112230` del manual. El inicio muestra **Soy cliente · Abrir mi portal**. Los filtros de actividad están en **Reportes**. Sigue las instrucciones de esa versión para repetir la demostración.
+Para descargar la misma versión del piloto que se usó en la entrega, abre [el código comprobado del Grupo 05](https://github.com/aliciaflores136-alt/atlantic-city-grupo-05/tree/711223066a85c0ad4764b78740a566f0e3dd766f). El portal está en esta rama. En la base de práctica, el filtro de reportes del 1 al 30 de noviembre con mínimo 2 muestra dos visitas y S/ 80 de gasto para C001 con los datos iniciales.
 
 ## Primera instalación en Windows
 
@@ -21,6 +19,15 @@ Para revisar el piloto con el **portal del cliente**, abre la [versión de entre
 3. **Guarda el archivo y cierra el Bloc de notas.** La ventana de preparación continuará sola. Creará la base `atlantic_city_final` y cargará los datos de ejemplo. Busca la línea **Cuenta nueva (Administrador)** y guarda en privado la **contraseña inicial de `lrojas`**. Esa es la que usarás en la página de Atlantic City. Espera a ver **«Base preparada. Los registros existentes se conservaron.»** antes de cerrar la ventana.
 4. **Haz doble clic en INICIAR.bat.** Cuando aparezca una línea que empieza con **Abre http**, copia la dirección completa en tu navegador. Deja la ventana abierta mientras usas el sistema.
 5. **Ingresa y comprueba la instalación.** En la página de acceso, escribe `lrojas` y su contraseña inicial. Abre **Panel principal → Clientes**, busca el documento `70000002` y selecciona **Ver detalle**. Si ves la ficha **C002**, la instalación ya permite consultar los datos de ejemplo.
+
+## Portal del cliente y área del personal
+
+Al actualizar una instalación anterior, cierra el servidor, conserva tu archivo `.env` y ejecuta **PREPARAR.bat** una vez. Después abre **INICIAR.bat**. La preparación agrega el acceso del cliente y permite registrar consultas que vienen directamente del portal.
+
+1. El administrador ingresa por **Acceso del personal**. En **Clientes** busca el documento de práctica `70000002`, abre **Ver detalle → Acceso al portal del cliente** y genera una clave. Entrégala al titular en privado. Generar otra invalida la anterior.
+2. En otra ventana privada abre la dirección de inicio y elige **Soy cliente · Abrir mi portal**. Ingresa la clave. En **Mis promociones** se muestran las campañas vigentes asignadas a esa ficha. En **Mis consultas → Nueva consulta**, escribe y envía una pregunta.
+3. Desde la ventana del personal, abre **Atención → Ver seguimiento**, registra la respuesta, selecciona el estado y guarda. El cliente vuelve a pulsar **Mis consultas** para ver la respuesta.
+4. Para mostrar una campaña, el administrador abre **Promociones → Administrar campañas del piloto**, elige un segmento con clientes activos, revisa los destinatarios y guarda la campaña con vigencia actual. Los clientes incluidos la ven en su portal.
 
 ## Para volver a entrar otro día
 
@@ -72,7 +79,8 @@ Si la preparación mostró «Base preparada» y el error aparece al abrir **INIC
 | Marketing, dentro de Clientes | Con el rol Administrador, seleccionar el segmento de la campaña de cortesía. |
 | Visitas y juegos | Registrar una visita con sus juegos, gastos, premios y pagos. Si se aplica un cupón, la entrada debe ser igual o posterior a su aceptación. La visita y sus movimientos se guardan juntos. |
 | Atención al cliente | Abrir un caso, registrar una respuesta y actualizar su estado. |
-| Panel principal | Consultar reportes por fechas y filtrar clientes por su número mínimo de visitas. |
+| Inicio | Consultar los totales de clientes, visitas y casos pendientes de resolución. |
+| Reportes | Consultar actividad y usos por periodo. El mínimo de visitas filtra la tabla de clientes. |
 | Mi cuenta | Cambiar la contraseña propia. El administrador también puede gestionar otras cuentas. |
 
 <details>
@@ -84,7 +92,7 @@ La versión final usa HTML, CSS, JavaScript y Bootstrap para las pantallas, Node
 |---|---|
 | `FrontEnd/paginas` y `FrontEnd/js` | Pantallas y acciones de los botones y formularios. |
 | `servidor` | Inicio de la aplicación, rutas, validaciones, visitas, reportes y conexión a MySQL. |
-| `base_datos` | Estructura de las tablas, datos de demostración y consultas. El piloto parte de 20 tablas base y 105 filas de referencia. La preparación incorpora dos tablas de campaña y su condición inicial. |
+| `base_datos` | Estructura de las tablas, datos de demostración y consultas. El piloto parte de 20 tablas base y 105 filas de referencia. La preparación incorpora dos tablas de campaña y una tabla de acceso al portal (23 tablas en total). |
 | `pruebas` | Verificaciones de las reglas, las cuentas y la conexión entre la aplicación y MySQL. |
 
 **Inicio por terminal.** Como alternativa a los archivos de Windows, abre una terminal en la carpeta que contiene `package.json`. En la primera instalación, copia `.env.example` con el nombre `.env`, completa los datos de MySQL y ejecuta estos comandos, uno por uno:

@@ -2,7 +2,7 @@
   "name": "atlantic-city-piloto",
   "version": "1.0.0",
   "private": true,
-  "description": "Piloto de gesti\u00f3n de clientes del Grupo 5",
+  "description": "Piloto de gestión de clientes del Grupo 5",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -10,7 +10,8 @@
     "start": "node --env-file-if-exists=.env servidor/iniciar.js",
     "preparar": "node --env-file-if-exists=.env servidor/preparar.js",
     "test": "node --test pruebas/reglas.test.js pruebas/cuentas.test.js",
-    "verificar:mysql": "node --env-file-if-exists=.env pruebas/mysql.js"
+    "verificar:mysql": "node --env-file-if-exists=.env pruebas/mysql.js",
+    "test:actividad5": "node --test --test-name-pattern=\"DNI 12345678|Importe negativo|Fechas reales\" pruebas/reglas.test.js"
   },
   "dependencies": {
     "bootstrap": "5.3.3",

@@ -71,18 +71,21 @@ function filas(tabla, datos, columnas, vacio) {
   }
 }
 if (location.pathname.includes('/paginas/')) {
-  api('sesion').then(({usuario})=>{
-    const salir=sel('#salir');
-    if(salir){
-      const enlace=document.createElement('a');enlace.href='cuenta.html';enlace.textContent='Mi cuenta';
-      if(location.pathname.endsWith('/cuenta.html'))enlace.setAttribute('aria-current','page');
-      const promociones = document.createElement('a');
-      promociones.href = 'promociones.html';
-      promociones.textContent = 'Promociones';
-      if (location.pathname.endsWith('/promociones.html')) promociones.setAttribute('aria-current','page');
-      salir.before(promociones, enlace);
-    }
-  }).catch(e=>aviso(e.message));
+  const paginas = [
+    ['panel','Inicio',['panel']], ['clientes','Clientes',['clientes','cliente','detalle-cliente']],
+    ['visitas','Visitas y juegos',['visitas','visita','detalle-visita']], ['promociones','Promociones',['promociones','marketing']],
+    ['atencion','Atención',['atencion','caso','seguimiento']], ['reportes','Reportes',['reportes']], ['cuenta','Mi cuenta',['cuenta']]
+  ];
+  const nav=sel('header nav'), salir=sel('#salir');
+  const pagina=location.pathname.split('/').pop().replace('.html','');
+  nav.replaceChildren();
+  for(const [archivo,rotulo,grupo] of paginas){
+    const a=document.createElement('a');a.href=archivo+'.html';a.textContent=rotulo;
+    if(grupo.includes(pagina)) a.setAttribute('aria-current','page');
+    nav.append(a);
+  }
+  nav.append(salir);
+  api('sesion').catch(e=>aviso(e.message));
   sel('#salir')?.addEventListener('click',async e=>{
     e.preventDefault();
     try { await api('logout','POST'); location.replace('../index.html'); }
